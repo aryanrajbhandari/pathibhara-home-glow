@@ -1,73 +1,158 @@
-# Welcome to your Lovable project
 
-## Project info
+# Pathibhara Home Decoration - Official Website
 
-**URL**: https://lovable.dev/projects/08e11b3f-7fb2-4c79-a5c8-d9a5db2662ec
+A professional, responsive website for Pathibhara Home Decoration, a leading construction and home decoration company based in Purwanchal, Nepal.
 
-## How can I edit this code?
+## 🚀 Features
 
-There are several ways of editing your application.
+- **Responsive Design**: Mobile-first approach with beautiful UI across all devices
+- **Modern Tech Stack**: Built with React, TypeScript, Vite, and Tailwind CSS
+- **Professional Sections**: Hero, About, Services, Projects, Testimonials, Contact
+- **Smooth Animations**: Scroll-based animations and smooth transitions
+- **SEO Optimized**: Meta tags and structured content for better search visibility
+- **Social Integration**: Direct links to Facebook, Instagram, TikTok, and WhatsApp
+- **Contact Form**: Functional contact form with validation
+- **Performance Optimized**: Fast loading and optimized for production
 
-**Use Lovable**
+## 🛠️ Technologies Used
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/08e11b3f-7fb2-4c79-a5c8-d9a5db2662ec) and start prompting.
+- **React 18** - Modern React with hooks
+- **TypeScript** - Type-safe development
+- **Vite** - Fast build tool and dev server
+- **Tailwind CSS** - Utility-first CSS framework
+- **React Router DOM** - Client-side routing
+- **Lucide React** - Beautiful icons
+- **Shadcn/ui** - High-quality UI components
 
-Changes made via Lovable will be committed automatically to this repo.
+## 📦 Installation & Setup
 
-**Use your preferred IDE**
+### Prerequisites
+- Node.js (v16 or higher)
+- npm or yarn
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Installation Steps
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd pathibhara-home-decoration
+   ```
 
-Follow these steps:
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+3. **Start development server**
+   ```bash
+   npm run dev
+   ```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+4. **Open your browser**
+   Navigate to `http://localhost:5173`
 
-# Step 3: Install the necessary dependencies.
-npm i
+## 🚀 Deployment
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+### Build for Production
+```bash
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+### Deploy to Vercel
+1. Push your code to GitHub
+2. Connect your repository to Vercel
+3. Configure custom domain (.com.np) in Vercel dashboard
+4. Deploy automatically on push
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Alternative Deployment Options
+- **Netlify**: Connect GitHub repo and deploy
+- **Hostinger**: Upload build files to hosting
+- **Traditional Hosting**: Upload `dist` folder contents
 
-**Use GitHub Codespaces**
+## 📁 Project Structure
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```
+src/
+├── components/          # Reusable UI components
+│   ├── Header.tsx      # Navigation header
+│   ├── Hero.tsx        # Hero section
+│   ├── About.tsx       # About section
+│   ├── Services.tsx    # Services showcase
+│   ├── Projects.tsx    # Project gallery
+│   ├── Testimonials.tsx # Client testimonials
+│   ├── WhyChooseUs.tsx # Why choose section
+│   ├── Contact.tsx     # Contact form
+│   ├── Footer.tsx      # Footer section
+│   └── ScrollToTop.tsx # Scroll to top button
+├── pages/               # Page components
+│   ├── Index.tsx       # Main homepage
+│   └── NotFound.tsx    # 404 error page
+├── hooks/              # React hooks
+├── lib/                # Utility functions
+└── components/ui/      # Shadcn UI components
+```
 
-## What technologies are used for this project?
+## 🎨 Customization
 
-This project is built with:
+### Colors
+The website uses a warm color palette defined in `tailwind.config.ts`:
+- **Primary**: Orange (#F97316) - Brand color
+- **Secondary**: Slate Gray (#64748B) - Supporting color
+- **Background**: White with gray accents
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### Content Updates
+- **Contact Information**: Update phone number and social media links in `Contact.tsx` and `Footer.tsx`
+- **Services**: Modify services array in `Services.tsx`
+- **Projects**: Update project images and descriptions in `Projects.tsx`
+- **Testimonials**: Add/modify client testimonials in `Testimonials.tsx`
 
-## How can I deploy this project?
+### Images
+- Replace placeholder images with actual project photos
+- Optimize images for web (WebP format recommended)
+- Use appropriate alt texts for SEO
 
-Simply open [Lovable](https://lovable.dev/projects/08e11b3f-7fb2-4c79-a5c8-d9a5db2662ec) and click on Share -> Publish.
+## 📱 Mobile Optimization
 
-## Can I connect a custom domain to my Lovable project?
+- Responsive design works on all screen sizes
+- Touch-friendly navigation and buttons
+- Optimized images and performance
+- Fast loading on mobile networks
 
-Yes, you can!
+## 🔧 Performance Optimization
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- **Code Splitting**: Automatic with Vite
+- **Image Optimization**: Use WebP format when possible
+- **Lazy Loading**: Implemented for images and components
+- **Minification**: Automatic in production build
+- **Caching**: Configured for optimal performance
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+## 📈 SEO Features
+
+- Meta tags for social media sharing
+- Structured HTML for search engines
+- Fast loading speeds
+- Mobile-friendly design
+- Clean URLs and navigation
+
+## 🛡️ Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+- Mobile browsers
+
+## 📞 Support & Contact
+
+For technical support or customization requests:
+- **Business**: Pathibhara Home Decoration
+- **Phone**: +977 981-1027478
+- **Location**: Purwanchal, Nepal
+
+## 📄 License
+
+This project is created for Pathibhara Home Decoration. All rights reserved.
+
+---
+
+**Built with ❤️ for Pathibhara Home Decoration**
