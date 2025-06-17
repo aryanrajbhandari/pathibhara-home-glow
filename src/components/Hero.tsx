@@ -8,12 +8,12 @@ const Hero = () => {
     {
       title: "Transforming Your Spaces with Quality & Care",
       subtitle: "Professional construction and home decoration services in Purwanchal, Nepal",
-      image: "https://images.unsplash.com/photo-1721322800607-8c38375eef04?w=1920&h=1080&fit=crop"
+      image: "/lovable-uploads/4f3e5f59-5610-4a30-a1ee-c03cd14c6444.png"
     },
     {
       title: "Expert Craftsmanship, Trusted Results",
       subtitle: "Official SY Panel dealer with years of experience in quality construction",
-      image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1920&h=1080&fit=crop"
+      image: "/lovable-uploads/2e9c3f57-47f7-427a-a7c3-76cc833f1ebe.png"
     }
   ];
 
