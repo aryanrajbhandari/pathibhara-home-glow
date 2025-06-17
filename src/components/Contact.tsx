@@ -156,12 +156,26 @@ const Contact = () => {
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  className="w-full bg-primary hover:bg-orange-600 text-white font-semibold py-4 px-6 rounded-lg transition-all duration-300 hover:scale-105 shadow-lg"
-                >
-                  Send Message
-                </button>
+                <div className="flex gap-4">
+                  <button
+                    type="submit"
+                    className="flex-1 bg-primary hover:bg-orange-600 text-white font-semibold py-4 px-6 rounded-lg transition-all duration-300 hover:scale-105 shadow-lg"
+                  >
+                    Send Message
+                  </button>
+                  
+                  <a
+                    href="https://wa.me/9779811027478"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center bg-green-500 hover:bg-green-600 text-white font-semibold py-4 px-6 rounded-lg transition-all duration-300 hover:scale-105 shadow-lg"
+                  >
+                    <div className="w-6 h-6 bg-white rounded-full flex items-center justify-center mr-2">
+                      <span className="text-green-500 text-xs font-bold">W</span>
+                    </div>
+                    WhatsApp
+                  </a>
+                </div>
               </form>
             </div>
 
