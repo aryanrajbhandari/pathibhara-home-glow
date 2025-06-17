@@ -14,45 +14,45 @@ const Projects = () => {
   const projects = [
     {
       id: 1,
-      title: "Modern Living Room Renovation",
-      category: "residential",
-      image: "https://images.unsplash.com/photo-1721322800607-8c38375eef04?w=600&h=400&fit=crop",
-      description: "Complete living room transformation with modern ceiling design and lighting"
+      title: "Modern Ceiling Design with LED Lighting",
+      category: "renovation",
+      image: "/lovable-uploads/90f5d4a3-a89c-4a60-960c-a8596c3bb2b9.png",
+      description: "Contemporary ceiling renovation featuring geometric patterns with integrated LED strip lighting and ambient illumination"
     },
     {
       id: 2,
-      title: "Contemporary Kitchen Design",
+      title: "Two-Story Residential Construction",
       category: "residential",
-      image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=600&h=400&fit=crop",
-      description: "Sleek kitchen renovation with custom cabinets and modern appliances"
+      image: "/lovable-uploads/4f3e5f59-5610-4a30-a1ee-c03cd14c6444.png",
+      description: "Beautiful two-story home with decorative balcony railings, modern color scheme, and quality construction"
     },
     {
       id: 3,
-      title: "Office Space Interior",
+      title: "Commercial Building Construction",
       category: "commercial",
-      image: "https://images.unsplash.com/photo-1524230572899-a752b3835840?w=600&h=400&fit=crop",
-      description: "Professional office interior with optimal lighting and space utilization"
+      image: "/lovable-uploads/2e9c3f57-47f7-427a-a7c3-76cc833f1ebe.png",
+      description: "Multi-story commercial building with modern facade, glass elements, and professional finish"
     },
     {
       id: 4,
-      title: "Bedroom Makeover",
-      category: "renovation",
-      image: "https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?w=600&h=400&fit=crop",
-      description: "Cozy bedroom renovation with custom furniture and ambient lighting"
+      title: "Single Story Home Construction",
+      category: "residential",
+      image: "/lovable-uploads/649eccfb-5645-4b73-849c-e3964b9597ba.png",
+      description: "Quality single-story residential construction with covered porch and modern siding finish"
     },
     {
       id: 5,
-      title: "Restaurant Interior Design",
-      category: "commercial",
-      image: "https://images.unsplash.com/photo-1472396961693-142e6e269027?w=600&h=400&fit=crop",
-      description: "Elegant restaurant interior with mood lighting and comfortable seating"
+      title: "Home Renovation and Extension",
+      category: "renovation",
+      image: "/lovable-uploads/6175a676-c9ad-4a0d-8529-b7489642ff45.png",
+      description: "Complete home renovation including structural improvements, new stairs, and modern upgrades"
     },
     {
       id: 6,
-      title: "Complete Home Renovation",
-      category: "renovation",
-      image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=600&h=400&fit=crop",
-      description: "Full house renovation including structural changes and modern design"
+      title: "Residential Workshop Construction",
+      category: "residential",
+      image: "/lovable-uploads/4c178e1f-9d57-48ba-bd3f-93b9d8a40f81.png",
+      description: "Multi-purpose residential building with workshop space, modern design, and quality craftsmanship"
     }
   ];
 
