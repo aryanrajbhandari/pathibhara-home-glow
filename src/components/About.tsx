@@ -53,8 +53,8 @@ const About = () => {
             {/* Image */}
             <div className="animate-on-scroll">
               <img
-                src="https://images.unsplash.com/photo-1524230572899-a752b3835840?w=800&h=600&fit=crop"
-                alt="Construction and decoration work"
+                src="/lovable-uploads/90f5d4a3-a89c-4a60-960c-a8596c3bb2b9.png"
+                alt="Modern ceiling design with LED lighting showcase"
                 className="w-full h-96 object-cover rounded-2xl shadow-2xl"
               />
             </div>
