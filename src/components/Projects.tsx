@@ -81,7 +81,9 @@ const Projects = () => {
                 key={category.id}
                 onClick={() => setSelectedCategory(category.id)}
                 className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
-                  selecte...
+                  selectedCategory === category.id
+                    ? 'bg-primary text-white'
+                    : 'bg-white text-gray-700 hover:bg-primary hover:text-white'
                 }`}
               >
                 {category.name}
