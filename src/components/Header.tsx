@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Logo from './Logo';
 
 const Header = () => {
@@ -28,11 +29,12 @@ const Header = () => {
   };
 
   const navItems = [
-    { name: 'Home', id: 'hero' },
-    { name: 'About', id: 'about' },
-    { name: 'Services', id: 'services' },
-    { name: 'Projects', id: 'projects' },
-    { name: 'Contact', id: 'contact' },
+    { name: 'Home', id: 'hero', type: 'scroll' },
+    { name: 'About', id: 'about', type: 'scroll' },
+    { name: 'Services', id: 'services', type: 'scroll' },
+    { name: 'Projects', id: 'projects', type: 'scroll' },
+    { name: 'Contact', id: 'contact', type: 'scroll' },
+    { name: 'Cost Estimator', path: '/cost-estimator', type: 'link' },
   ];
 
   return (
@@ -53,14 +55,25 @@ const Header = () => {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className="text-gray-700 hover:text-primary font-medium transition-colors duration-200 relative group"
-              >
-                {item.name}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-200 group-hover:w-full"></span>
-              </button>
+              item.type === 'scroll' ? (
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id!)}
+                  className="text-gray-700 hover:text-primary font-medium transition-colors duration-200 relative group"
+                >
+                  {item.name}
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-200 group-hover:w-full"></span>
+                </button>
+              ) : (
+                <Link
+                  key={item.path}
+                  to={item.path!}
+                  className="text-gray-700 hover:text-primary font-medium transition-colors duration-200 relative group"
+                >
+                  {item.name}
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-200 group-hover:w-full"></span>
+                </Link>
+              )
             ))}
           </nav>
 
@@ -79,13 +92,24 @@ const Header = () => {
           <nav className="md:hidden mt-4 py-4 border-t border-gray-200">
             <div className="flex flex-col space-y-4">
               {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className="text-left text-gray-700 hover:text-primary font-medium transition-colors duration-200 py-2"
-                >
-                  {item.name}
-                </button>
+                item.type === 'scroll' ? (
+                  <button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id!)}
+                    className="text-left text-gray-700 hover:text-primary font-medium transition-colors duration-200 py-2"
+                  >
+                    {item.name}
+                  </button>
+                ) : (
+                  <Link
+                    key={item.path}
+                    to={item.path!}
+                    className="text-left text-gray-700 hover:text-primary font-medium transition-colors duration-200 py-2"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                )
               ))}
             </div>
           </nav>
