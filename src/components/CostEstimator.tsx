@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Calculator, Building, Hammer, Wrench, FileText } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import SEO from './SEO';
+import { serviceStructuredData, breadcrumbStructuredData } from '../lib/structuredData';
 import BasicProjectDetails from './cost-estimator/BasicProjectDetails';
 import PanelSpecifications from './cost-estimator/PanelSpecifications';
 import AdditionalComponents from './cost-estimator/AdditionalComponents';
@@ -38,6 +40,11 @@ const CostEstimator = () => {
 
   const [showSummary, setShowSummary] = useState(false);
   const [costBreakdown, setCostBreakdown] = useState<CostBreakdown | null>(null);
+
+  const breadcrumbs = [
+    { name: 'Home', url: 'https://www.pathibharahome.com.np/' },
+    { name: 'Cost Estimator', url: 'https://www.pathibharahome.com.np/cost-estimator' }
+  ];
 
   const calculateEstimate = () => {
     const totalArea = estimateData.areaPerStorey * estimateData.numStoreys;
@@ -110,121 +117,136 @@ const CostEstimator = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-      <Header />
-      
-      {/* Page Header */}
-      <div className="bg-white shadow-sm border-b pt-24 pb-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-4">
-            <Logo width={50} height={50} />
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900">Construction Cost Estimator for SY Panel</h1>
-              <p className="text-md text-gray-600 mt-1">by Pathibhara Home Decoration</p>
+    <>
+      <SEO 
+        title="Cost Estimator"
+        description="Free SY Panel construction cost estimator. Calculate building costs for residential and commercial projects in Nepal. Get instant estimates for panels, steel structure, foundation, and more."
+        canonical="https://www.pathibharahome.com.np/cost-estimator"
+        keywords="cost estimator, SY Panel, construction cost, building estimate, Nepal construction, panel pricing, steel structure cost"
+        structuredData={[
+          serviceStructuredData(
+            "SY Panel Construction Cost Estimator",
+            "Professional cost estimation tool for SY Panel construction projects in Nepal"
+          ),
+          breadcrumbStructuredData(breadcrumbs)
+        ]}
+      />
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+        <Header />
+        
+        {/* Page Header */}
+        <div className="bg-white shadow-sm border-b pt-24 pb-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-4">
+              <Logo width={50} height={50} />
+              <div>
+                <h1 className="text-3xl font-bold text-gray-900">Construction Cost Estimator for SY Panel</h1>
+                <p className="text-md text-gray-600 mt-1">by Pathibhara Home Decoration</p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Main Form */}
-          <div className="lg:col-span-2 space-y-8">
-            {/* Basic Project Details */}
-            <Card className="rounded-xl shadow-md ring-1 ring-gray-200">
-              <CardHeader className="pb-4">
-                <CardTitle className="flex items-center gap-2 text-xl font-semibold text-gray-800">
-                  <Building className="h-5 w-5 text-blue-600" />
-                  Basic Project Details
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <BasicProjectDetails 
-                  data={estimateData} 
-                  onChange={setEstimateData} 
-                />
-              </CardContent>
-            </Card>
-
-            {/* Panel Specifications */}
-            <Card className="rounded-xl shadow-md ring-1 ring-gray-200">
-              <CardHeader className="pb-4">
-                <CardTitle className="flex items-center gap-2 text-xl font-semibold text-gray-800">
-                  <FileText className="h-5 w-5 text-green-600" />
-                  Panel Specifications
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <PanelSpecifications 
-                  data={estimateData} 
-                  onChange={setEstimateData} 
-                />
-              </CardContent>
-            </Card>
-
-            {/* Additional Components */}
-            <Card className="rounded-xl shadow-md ring-1 ring-gray-200">
-              <CardHeader className="pb-4">
-                <CardTitle className="flex items-center gap-2 text-xl font-semibold text-gray-800">
-                  <Hammer className="h-5 w-5 text-orange-600" />
-                  Additional Components
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <AdditionalComponents 
-                  data={estimateData} 
-                  onChange={setEstimateData} 
-                />
-              </CardContent>
-            </Card>
-
-            {/* Other Works */}
-            <Card className="rounded-xl shadow-md ring-1 ring-gray-200">
-              <CardHeader className="pb-4">
-                <CardTitle className="flex items-center gap-2 text-xl font-semibold text-gray-800">
-                  <Wrench className="h-5 w-5 text-purple-600" />
-                  Other Works
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <OtherWorks 
-                  data={estimateData} 
-                  onChange={setEstimateData} 
-                />
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Sidebar with Calculate Button and Summary */}
-          <div className="lg:col-span-1">
-            <div className="sticky top-8 space-y-6">
-              <Card className="rounded-xl shadow-lg ring-1 ring-gray-200 bg-gradient-to-br from-blue-50 to-indigo-50">
-                <CardContent className="p-6 text-center">
-                  <h3 className="text-lg font-semibold text-gray-800 mb-4">Ready to Calculate?</h3>
-                  <Button 
-                    onClick={calculateEstimate}
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
-                    size="lg"
-                  >
-                    <Calculator className="h-5 w-5 mr-2" />
-                    Calculate Estimate
-                  </Button>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Main Form */}
+            <div className="lg:col-span-2 space-y-8">
+              {/* Basic Project Details */}
+              <Card className="rounded-xl shadow-md ring-1 ring-gray-200">
+                <CardHeader className="pb-4">
+                  <CardTitle className="flex items-center gap-2 text-xl font-semibold text-gray-800">
+                    <Building className="h-5 w-5 text-blue-600" />
+                    Basic Project Details
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <BasicProjectDetails 
+                    data={estimateData} 
+                    onChange={setEstimateData} 
+                  />
                 </CardContent>
               </Card>
 
-              {showSummary && costBreakdown && (
-                <TotalCostSummary 
-                  breakdown={costBreakdown}
-                  estimateData={estimateData}
-                />
-              )}
+              {/* Panel Specifications */}
+              <Card className="rounded-xl shadow-md ring-1 ring-gray-200">
+                <CardHeader className="pb-4">
+                  <CardTitle className="flex items-center gap-2 text-xl font-semibold text-gray-800">
+                    <FileText className="h-5 w-5 text-green-600" />
+                    Panel Specifications
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <PanelSpecifications 
+                    data={estimateData} 
+                    onChange={setEstimateData} 
+                  />
+                </CardContent>
+              </Card>
+
+              {/* Additional Components */}
+              <Card className="rounded-xl shadow-md ring-1 ring-gray-200">
+                <CardHeader className="pb-4">
+                  <CardTitle className="flex items-center gap-2 text-xl font-semibold text-gray-800">
+                    <Hammer className="h-5 w-5 text-orange-600" />
+                    Additional Components
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <AdditionalComponents 
+                    data={estimateData} 
+                    onChange={setEstimateData} 
+                  />
+                </CardContent>
+              </Card>
+
+              {/* Other Works */}
+              <Card className="rounded-xl shadow-md ring-1 ring-gray-200">
+                <CardHeader className="pb-4">
+                  <CardTitle className="flex items-center gap-2 text-xl font-semibold text-gray-800">
+                    <Wrench className="h-5 w-5 text-purple-600" />
+                    Other Works
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <OtherWorks 
+                    data={estimateData} 
+                    onChange={setEstimateData} 
+                  />
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Sidebar with Calculate Button and Summary */}
+            <div className="lg:col-span-1">
+              <div className="sticky top-8 space-y-6">
+                <Card className="rounded-xl shadow-lg ring-1 ring-gray-200 bg-gradient-to-br from-blue-50 to-indigo-50">
+                  <CardContent className="p-6 text-center">
+                    <h3 className="text-lg font-semibold text-gray-800 mb-4">Ready to Calculate?</h3>
+                    <Button 
+                      onClick={calculateEstimate}
+                      className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
+                      size="lg"
+                    >
+                      <Calculator className="h-5 w-5 mr-2" />
+                      Calculate Estimate
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {showSummary && costBreakdown && (
+                  <TotalCostSummary 
+                    breakdown={costBreakdown}
+                    estimateData={estimateData}
+                  />
+                )}
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </>
   );
 };
 

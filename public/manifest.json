@@ -1,0 +1,19 @@
+{
+  "name": "Pathibhara Home Decoration",
+  "short_name": "Pathibhara",
+  "description": "Quality decoration, engineering & construction services in Nepal. Panels, awnings & more.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f97316",
+  "icons": [
+    {
+      "src": "/logo2.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon"
+    }
+  ],
+  "categories": ["business", "construction", "home improvement"],
+  "lang": "en",
+  "dir": "ltr"
+} 

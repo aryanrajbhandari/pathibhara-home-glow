@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 
 const Hero = () => {
@@ -8,12 +7,14 @@ const Hero = () => {
     {
       title: "Transforming Your Spaces with Quality & Care",
       subtitle: "Professional construction and home decoration services in Purwanchal, Nepal",
-      image: "/lovable-uploads/4f3e5f59-5610-4a30-a1ee-c03cd14c6444.png"
+      image: "/lovable-uploads/4f3e5f59-5610-4a30-a1ee-c03cd14c6444.png",
+      alt: "Professional home decoration and construction services showcase"
     },
     {
       title: "Expert Craftsmanship, Trusted Results",
       subtitle: "Official SY Panel dealer with years of experience in quality construction",
-      image: "/lovable-uploads/2e9c3f57-47f7-427a-a7c3-76cc833f1ebe.png"
+      image: "/lovable-uploads/2e9c3f57-47f7-427a-a7c3-76cc833f1ebe.png",
+      alt: "SY Panel construction and expert craftsmanship display"
     }
   ];
 
@@ -43,7 +44,7 @@ const Hero = () => {
         >
           <img
             src={slide.image}
-            alt={`Slide ${index + 1}`}
+            alt={slide.alt}
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-black/50"></div>
