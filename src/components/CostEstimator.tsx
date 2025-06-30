@@ -8,6 +8,8 @@ import AdditionalComponents from './cost-estimator/AdditionalComponents';
 import OtherWorks from './cost-estimator/OtherWorks';
 import TotalCostSummary from './cost-estimator/TotalCostSummary';
 import Footer from './Footer';
+import Header from '@/components/Header';
+import Logo from '@/components/Logo';
 import { EstimateData, CostBreakdown } from '@/types/estimator';
 
 const CostEstimator = () => {
@@ -78,6 +80,13 @@ const CostEstimator = () => {
     const staircaseCosts = { none: 0, 'dog-legged': 50000, spiral: 75000, custom: 100000 };
     const staircaseCost = staircaseCosts[estimateData.staircaseType as keyof typeof staircaseCosts];
     
+    const subtotal = panelCost + structureCost + foundationCost + sanitationCost + 
+                 electricalCost + finishingCost + flooringCost + staircaseCost + 
+                 doorCost + windowCost + transportationCost;
+
+    const vat = subtotal * 0.13;
+    const grandTotal = subtotal + vat;
+
     const breakdown: CostBreakdown = {
       panelCost,
       structureCost,
@@ -91,9 +100,9 @@ const CostEstimator = () => {
       windowCost,
       transportationCost,
       totalArea,
-      grandTotal: panelCost + structureCost + foundationCost + sanitationCost + 
-                 electricalCost + finishingCost + flooringCost + staircaseCost + 
-                 doorCost + windowCost + transportationCost
+      subtotal,
+      vat,
+      grandTotal,
     };
     
     setCostBreakdown(breakdown);
@@ -102,14 +111,16 @@ const CostEstimator = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-      {/* Header */}
-      <div className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex items-center gap-3">
-            <Calculator className="h-8 w-8 text-blue-600" />
+      <Header />
+      
+      {/* Page Header */}
+      <div className="bg-white shadow-sm border-b pt-24 pb-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-4">
+            <Logo width={50} height={50} />
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Construction Cost Estimator</h1>
-              <p className="text-gray-600 mt-1">Get accurate estimates for your prefab construction project</p>
+              <h1 className="text-3xl font-bold text-gray-900">Construction Cost Estimator for SY Panel</h1>
+              <p className="text-md text-gray-600 mt-1">by Pathibhara Home Decoration</p>
             </div>
           </div>
         </div>

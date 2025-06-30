@@ -1,4 +1,3 @@
-
 import { useEffect } from 'react';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
@@ -36,15 +35,15 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen">
+    <div className="flex flex-col min-h-screen">
       <Header />
-      <main>
+      <main className="flex-1">
         <Hero />
         <About />
         <Services />
         <Projects />
-        <Testimonials />
         <WhyChooseUs />
+        <Testimonials />
         <Contact />
       </main>
       <Footer />

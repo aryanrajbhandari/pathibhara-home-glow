@@ -1,4 +1,3 @@
-
 import { Download, Share2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -75,8 +74,16 @@ const TotalCostSummary = ({ breakdown }: TotalCostSummaryProps) => {
           </div>
         </div>
 
-        <div className="border-t pt-3">
-          <div className="flex justify-between text-lg font-bold text-gray-900">
+        <div className="border-t pt-3 space-y-2">
+          <div className="flex justify-between text-md font-medium text-gray-800">
+            <span>Subtotal:</span>
+            <span>NPR {breakdown.subtotal.toLocaleString()}</span>
+          </div>
+          <div className="flex justify-between text-sm text-gray-600">
+            <span>VAT (13%):</span>
+            <span>NPR {breakdown.vat.toLocaleString()}</span>
+          </div>
+          <div className="flex justify-between text-lg font-bold text-gray-900 border-t pt-2 mt-2">
             <span>Grand Total:</span>
             <span>NPR {breakdown.grandTotal.toLocaleString()}</span>
           </div>

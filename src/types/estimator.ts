@@ -1,1 +1,40 @@
- 
+export type EstimateData = {
+  buildingType: string;
+  buildingStyle: string;
+  numStoreys: number;
+  areaPerStorey: number;
+  floorHeight: number;
+  location: string;
+  wallPanelType: string;
+  panelThickness: string;
+  panelColor: string;
+  roofPanelType: string;
+  numDoors: number;
+  windowArea: number;
+  steelStructure: string;
+  flooringType: string;
+  staircaseType: string;
+  foundationWork: string;
+  sanitation: string;
+  electrical: string;
+  finishing: string;
+  transportation: string;
+};
+
+export type CostBreakdown = {
+  panelCost: number;
+  structureCost: number;
+  foundationCost: number;
+  sanitationCost: number;
+  electricalCost: number;
+  finishingCost: number;
+  flooringCost: number;
+  staircaseCost: number;
+  doorCost: number;
+  windowCost: number;
+  transportationCost: number;
+  totalArea: number;
+  subtotal: number;
+  vat: number;
+  grandTotal: number;
+}; 
