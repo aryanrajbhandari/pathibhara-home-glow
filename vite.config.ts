@@ -3,17 +3,17 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 import autoprefixer from "autoprefixer";
+import type { UserConfig } from "vite";
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode }): UserConfig => ({
   server: {
     host: "::",
     port: 8080,
   },
   plugins: [
     react(),
-    mode === 'development' &&
-    componentTagger(),
+    mode === 'development' && componentTagger(),
   ].filter(Boolean),
   resolve: {
     alias: {
@@ -43,7 +43,6 @@ export default defineConfig(({ mode }) => ({
     // Enable source maps for debugging
     sourcemap: mode === 'development',
   },
-  // Optimize CSS
   css: {
     postcss: {
       plugins: [autoprefixer()],
