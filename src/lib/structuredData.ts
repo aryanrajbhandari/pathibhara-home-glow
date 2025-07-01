@@ -77,7 +77,7 @@ export const organizationStructuredData = {
   "@type": "Organization",
   "name": "Pathibhara Home Decoration",
   "url": "https://www.pathibharahome.com.np",
-  "logo": "https://www.pathibharahome.com.np/logo2.ico",
+  "logo": "https://www.pathibharahome.com.np/favicon.ico",
   "sameAs": [
     "https://www.facebook.com/pathibharahome",
     "https://www.instagram.com/pathibharahome"
