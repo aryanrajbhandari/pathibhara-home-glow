@@ -43,9 +43,4 @@ export default defineConfig(({ mode }): UserConfig => ({
     // Enable source maps for debugging
     sourcemap: mode === 'development',
   },
-  css: {
-    postcss: {
-      plugins: [autoprefixer()],
-    },
-  },
 }));
