@@ -20,6 +20,7 @@ export default function Header() {
     { name: 'Services', id: 'services', type: 'scroll' },
     { name: 'Projects', id: 'projects', type: 'scroll' },
     { name: 'Contact', id: 'contact', type: 'scroll' },
+    { name: 'Cost Estimator', path: '/cost-estimator', type: 'link' },
   ];
 
   const renderNavItem = (item: any) => {
@@ -67,25 +68,19 @@ export default function Header() {
         {/* LOGO + BRAND */}
         <div className="flex items-center gap-3">
           <img 
-            src="/favicon.ico" 
-            alt="Pathibhara Home Decoration Logo" 
-            className="h-12 w-auto"
+            src="/favicon.ico"
+            alt="Pathibhara Logo"
+            className="h-10 w-auto"
           />
-          <div>
-            <h1 className="text-lg font-bold text-gray-900 leading-tight">Pathibhara</h1>
-            <p className="text-xs text-gray-500">Home Decoration</p>
+          <div className="flex flex-col leading-tight">
+            <h1 className="text-lg font-bold text-gray-900">Pathibhara</h1>
+            <span className="text-xs text-gray-500">Home Decoration</span>
           </div>
         </div>
 
-        {/* DESKTOP NAV */}
-        <nav className="hidden md:flex items-center space-x-6">
+        {/* DESKTOP NAV LINKS */}
+        <nav className="hidden md:flex items-center space-x-8">
           {navItems.map((item) => renderNavItem(item))}
-          <Link 
-            to="/cost-estimator" 
-            className="bg-primary text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors duration-200"
-          >
-            Get Estimate
-          </Link>
         </nav>
 
         {/* MOBILE MENU BUTTON */}
@@ -140,15 +135,17 @@ export default function Header() {
                   }
                 }
 
-                return null;
+                return (
+                  <Link
+                    key={item.path}
+                    to={item.path!}
+                    className={mobileClasses}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                );
               })}
-              <Link 
-                to="/cost-estimator" 
-                className="bg-primary text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors duration-200 text-center mt-4"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Get Estimate
-              </Link>
             </div>
           </nav>
         </div>
