@@ -1,5 +1,4 @@
 import { Phone, MapPin, Facebook, Instagram } from 'lucide-react';
-import Logo from './Logo';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -36,7 +35,11 @@ const Footer = () => {
             {/* Company Info */}
             <div className="lg:col-span-1">
               <div className="flex items-center space-x-2 mb-6">
-                <Logo width={40} height={40} />
+                <img 
+                  src="/favicon.ico" 
+                  alt="Pathibhara Home Decoration Logo" 
+                  className="h-10 w-auto"
+                />
                 <div>
                   <h3 className="text-xl font-bold">Pathibhara</h3>
                   <p className="text-sm text-gray-400">Home Decoration</p>

@@ -11,8 +11,7 @@ import OtherWorks from './cost-estimator/OtherWorks';
 import TotalCostSummary from './cost-estimator/TotalCostSummary';
 import Footer from './Footer';
 import Header from '@/components/Header';
-import Logo from '@/components/Logo';
-import { EstimateData, CostBreakdown } from '@/types/estimator';
+import { EstimateData, CostBreakdown } from '../types/estimator';
 
 const CostEstimator = () => {
   const [estimateData, setEstimateData] = useState<EstimateData>({
@@ -138,7 +137,11 @@ const CostEstimator = () => {
         <div className="bg-white shadow-sm border-b pt-24 pb-6">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-4">
-              <Logo width={50} height={50} />
+              <img 
+                src="/favicon.ico" 
+                alt="Pathibhara Home Decoration Logo" 
+                className="h-12 w-auto"
+              />
               <div>
                 <h1 className="text-3xl font-bold text-gray-900">Construction Cost Estimator for SY Panel</h1>
                 <p className="text-md text-gray-600 mt-1">by Pathibhara Home Decoration</p>

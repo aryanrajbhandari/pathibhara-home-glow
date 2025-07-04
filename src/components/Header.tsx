@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
-const Header = () => {
+export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
   const isHomePage = location.pathname === '/';
@@ -20,7 +20,6 @@ const Header = () => {
     { name: 'Services', id: 'services', type: 'scroll' },
     { name: 'Projects', id: 'projects', type: 'scroll' },
     { name: 'Contact', id: 'contact', type: 'scroll' },
-    { name: 'Cost Estimator', path: '/cost-estimator', type: 'link' },
   ];
 
   const renderNavItem = (item: any) => {
@@ -62,65 +61,59 @@ const Header = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 flex justify-between items-center h-20">
-        {/* Left side - Logo and Brand */}
+    <header className="bg-white shadow-md sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
+        
+        {/* LOGO + BRAND */}
         <div className="flex items-center gap-3">
           <img 
             src="/favicon.ico" 
-            alt="Pathibhara Home Glow Logo" 
-            className="h-10 w-auto" 
+            alt="Pathibhara Home Decoration Logo" 
+            className="h-12 w-auto"
           />
-          <div className="flex flex-col leading-tight">
-            <span className="text-xl font-bold text-gray-900">Pathibhara</span>
-            <span className="text-sm text-gray-500">Home Decoration</span>
+          <div>
+            <h1 className="text-lg font-bold text-gray-900 leading-tight">Pathibhara</h1>
+            <p className="text-xs text-gray-500">Home Decoration</p>
           </div>
         </div>
 
-        {/* Right side - Navigation */}
-        <nav className="hidden md:flex space-x-8">
+        {/* DESKTOP NAV */}
+        <nav className="hidden md:flex items-center space-x-6">
           {navItems.map((item) => renderNavItem(item))}
+          <Link 
+            to="/cost-estimator" 
+            className="bg-primary text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors duration-200"
+          >
+            Get Estimate
+          </Link>
         </nav>
 
-        {/* Mobile Hamburger Menu */}
-        <button
-          className="md:hidden text-gray-700 hover:text-primary transition-colors duration-200"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Toggle navigation menu"
-        >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
+        {/* MOBILE MENU BUTTON */}
+        <div className="md:hidden">
+          <button 
+            aria-label="Open Menu"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="text-gray-700 hover:text-primary transition-colors duration-200"
           >
-            {isMenuOpen ? (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            ) : (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            )}
-          </svg>
-        </button>
+            <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              {isMenuOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+        </div>
+
       </div>
 
-      {/* Mobile Navigation Menu */}
+      {/* MOBILE NAVIGATION MENU */}
       {isMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-200">
+        <div className="md:hidden bg-white border-t border-gray-200 shadow-lg">
           <nav className="max-w-7xl mx-auto px-4 py-4">
             <div className="flex flex-col space-y-4">
               {navItems.map((item) => {
-                const mobileClasses = "text-gray-700 hover:text-primary transition-colors duration-200 py-2";
+                const mobileClasses = "text-gray-700 hover:text-primary transition-colors duration-200 py-2 text-left";
                 
                 if (item.type === 'scroll') {
                   if (isHomePage) {
@@ -147,23 +140,19 @@ const Header = () => {
                   }
                 }
 
-                return (
-                  <Link
-                    key={item.path}
-                    to={item.path!}
-                    className={mobileClasses}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {item.name}
-                  </Link>
-                );
+                return null;
               })}
+              <Link 
+                to="/cost-estimator" 
+                className="bg-primary text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors duration-200 text-center mt-4"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Get Estimate
+              </Link>
             </div>
           </nav>
         </div>
       )}
     </header>
   );
-};
-
-export default Header;
+}
