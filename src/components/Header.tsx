@@ -87,10 +87,10 @@ const Header = () => {
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
       isScrolled ? 'bg-white shadow-lg' : 'bg-white/95 backdrop-blur-sm'
     }`}>
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <div className="flex items-center space-x-2">
+      <div className="max-w-7xl mx-auto px-4 py-4">
+        <div className="flex justify-between items-center">
+          {/* Logo and Brand Name */}
+          <div className="flex items-center gap-3">
             <Logo width={40} height={40} />
             <div>
               <h1 className="text-xl font-bold text-gray-900">Pathibhara</h1>
@@ -99,7 +99,7 @@ const Header = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex space-x-8">
             {navItems.map((item) => renderNavItem(item))}
           </nav>
 
