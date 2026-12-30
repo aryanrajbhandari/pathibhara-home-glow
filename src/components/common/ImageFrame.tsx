@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ManagedImage } from "@/types/content";
 import { cn } from "@/lib/utils";
 
@@ -33,8 +33,17 @@ const ImageFrame = ({
   imgClassName,
 }: ImageFrameProps) => {
   const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const ratioClass =
     aspectClass ?? (image.aspectRatio ? aspectMap[image.aspectRatio] : "aspect-[4/3]");
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [image.url]);
 
   return (
     <div
@@ -45,11 +54,13 @@ const ImageFrame = ({
       )}
     >
       <img
+        ref={imgRef}
         src={image.url}
         alt={image.alt}
         loading={priority ? "eager" : "lazy"}
         decoding={priority ? "sync" : "async"}
         onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
         style={
           image.objectPosition
             ? { objectPosition: image.objectPosition }
