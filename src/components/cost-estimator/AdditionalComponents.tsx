@@ -10,7 +10,7 @@ interface AdditionalComponentsProps {
 }
 
 const AdditionalComponents = ({ data, onChange }: AdditionalComponentsProps) => {
-  const updateField = (field: keyof EstimateData, value: any) => {
+  const updateField = <K extends keyof EstimateData>(field: K, value: EstimateData[K]) => {
     onChange({ ...data, [field]: value });
   };
 
@@ -98,8 +98,8 @@ const AdditionalComponents = ({ data, onChange }: AdditionalComponentsProps) => 
         </div>
       </div>
 
-      <div className="md:col-span-2 mt-4 p-4 bg-orange-50 rounded-lg border border-orange-200">
-        <div className="text-sm text-orange-800">
+      <div className="md:col-span-2 mt-4 p-4 bg-ivory border border-charcoal/15">
+        <div className="text-sm text-charcoal">
           <strong>Steel Structure Cost:</strong> NPR {(currentSteelRate * data.areaPerStorey * data.numStoreys).toLocaleString()}
           <br />
           <strong>Door Cost:</strong> NPR {(data.numDoors * 15000).toLocaleString()}

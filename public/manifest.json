@@ -1,11 +1,11 @@
 {
-  "name": "Pathibhara Home Decoration",
+  "name": "Pathibhara Home Decoration and Engineering Workshop",
   "short_name": "Pathibhara",
-  "description": "Quality decoration, engineering & construction services in Nepal. Panels, awnings & more.",
+  "description": "Interior decoration and engineering workshop services in Itahari, Sunsari, Nepal.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#f97316",
+  "background_color": "#F5F1E9",
+  "theme_color": "#252724",
   "icons": [
     {
       "src": "/favicon.ico",
@@ -13,7 +13,7 @@
       "type": "image/x-icon"
     }
   ],
-  "categories": ["business", "construction", "home improvement"],
+  "categories": ["business", "home improvement", "interior design"],
   "lang": "en",
   "dir": "ltr"
-} 
+}

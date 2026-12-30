@@ -1,47 +1,80 @@
+import { Suspense, lazy } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Outlet, RouterProvider, createBrowserRouter } from "react-router-dom";
+import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "react-helmet-async";
-import Index from "@/pages/Index";
+import MainLayout from "@/layouts/MainLayout";
+import HomePage from "@/pages/HomePage";
+import AboutPage from "@/pages/AboutPage";
+import ServicesPage from "@/pages/ServicesPage";
+import ServiceDetailPage from "@/pages/ServiceDetailPage";
+import ProjectsPage from "@/pages/ProjectsPage";
+import ProjectDetailPage from "@/pages/ProjectDetailPage";
+import ContactPage from "@/pages/ContactPage";
 import NotFound from "@/pages/NotFound";
-import CostEstimator from "./components/CostEstimator";
-import ScrollManager from "./components/ScrollManager";
-import ScrollToTop from "./components/ScrollToTop";
-import SEO from "./components/SEO";
-import { organizationStructuredData, websiteStructuredData } from "./lib/structuredData";
+import CostEstimator from "@/components/CostEstimator";
+
+// Lazy-loaded so normal visitors never download the admin bundle
+const AdminPage = lazy(() => import("@/pages/AdminPage"));
 
 const queryClient = new QueryClient();
 
-const Root = () => {
-  return (
-    <>
-      <SEO 
-        title="Home"
-        description="Transform your spaces with Pathibhara Home Decoration. Professional construction and home decoration services in Purwanchal, Nepal. Official SY Panel dealer with trusted quality."
-        keywords="home decoration, construction, renovation, Nepal, Purwanchal, SY Panel, interior design, ceiling design"
-        structuredData={[organizationStructuredData, websiteStructuredData]}
-      />
-      <ScrollManager />
-      <ScrollToTop />
-      <Outlet />
-    </>
-  );
-};
-
 const router = createBrowserRouter([
   {
-    element: <Root />,
-    errorElement: <NotFound />,
+    path: "/admin",
+    element: (
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-ivory flex items-center justify-center text-sm text-stone">
+            Loading…
+          </div>
+        }
+      >
+        <AdminPage />
+      </Suspense>
+    ),
+  },
+  {
+    path: "/",
+    element: <MainLayout />,
     children: [
       {
-        path: "/",
-        element: <Index />,
+        index: true,
+        element: <HomePage />,
       },
       {
-        path: "/cost-estimator",
+        path: "about",
+        element: <AboutPage />,
+      },
+      {
+        path: "services",
+        element: <ServicesPage />,
+      },
+      {
+        path: "services/:slug",
+        element: <ServiceDetailPage />,
+      },
+      {
+        path: "projects",
+        element: <ProjectsPage />,
+      },
+      {
+        path: "projects/:slug",
+        element: <ProjectDetailPage />,
+      },
+      {
+        path: "contact",
+        element: <ContactPage />,
+      },
+      {
+        path: "cost-estimator",
         element: <CostEstimator />,
+      },
+      {
+        path: "*",
+        element: <NotFound />,
       },
     ],
   },

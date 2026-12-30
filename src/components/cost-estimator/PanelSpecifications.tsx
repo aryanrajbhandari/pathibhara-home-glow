@@ -9,7 +9,7 @@ interface PanelSpecificationsProps {
 }
 
 const PanelSpecifications = ({ data, onChange }: PanelSpecificationsProps) => {
-  const updateField = (field: keyof EstimateData, value: any) => {
+  const updateField = <K extends keyof EstimateData>(field: K, value: EstimateData[K]) => {
     onChange({ ...data, [field]: value });
   };
 
@@ -91,8 +91,8 @@ const PanelSpecifications = ({ data, onChange }: PanelSpecificationsProps) => {
         </Select>
       </div>
 
-      <div className="md:col-span-2 mt-4 p-4 bg-green-50 rounded-lg border border-green-200">
-        <div className="text-sm text-green-800">
+      <div className="md:col-span-2 mt-4 p-4 bg-ivory border border-charcoal/15">
+        <div className="text-sm text-charcoal">
           <strong>Current Panel Rate:</strong> NPR {currentRate}/sq.ft
           <br />
           <strong>Estimated Panel Cost:</strong> NPR {(currentRate * data.areaPerStorey * data.numStoreys).toLocaleString()}

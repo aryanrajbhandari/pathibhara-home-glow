@@ -1,67 +1,123 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Warm Ivory: #F5F1E9 -> 40 35% 94% */
+    --background: 40 35% 94%;
+    /* Deep Charcoal: #252724 -> 100 4% 15% */
+    --foreground: 100 4% 15%;
 
+    /* Pure White cards on Warm Ivory where elevated */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 100 4% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 100 4% 15%;
 
-    --primary: 24 95% 53%;
-    --primary-foreground: 210 40% 98%;
+    /* Muted Bronze: #A47D52 -> 31 33% 48% */
+    --primary: 31 33% 48%;
+    --primary-foreground: 40 35% 96%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Soft Beige: #E9E2D7 -> 37 26% 88% */
+    --secondary: 37 26% 88%;
+    --secondary-foreground: 100 4% 15%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Muted / Soft Beige */
+    --muted: 37 26% 88%;
+    /* Secondary Text: #77736C -> 38 5% 45% */
+    --muted-foreground: 38 5% 45%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Soft Beige accent */
+    --accent: 37 26% 88%;
+    --accent-foreground: 100 4% 15%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 65% 44%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 24 95% 53%;
+    /* Warm subtle hairline border */
+    --border: 36 18% 82%;
+    --input: 36 18% 80%;
+    --ring: 31 33% 48%;
 
-    --radius: 0.5rem;
+    --radius: 0.25rem;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground font-poppins;
-  }
-
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-ivory text-charcoal font-sans overflow-x-hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    background-color: #a47d52;
+    color: #f5f1e9;
   }
 }
 
-@layer utilities {
-  .animate-on-scroll {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.6s ease-out;
+@layer components {
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-eyebrow text-bronze;
   }
 
-  .animate-on-scroll.visible {
+  .editorial-link {
+    @apply relative inline-flex items-center gap-2 text-sm font-medium text-charcoal transition-colors duration-300 hover:text-bronze;
+  }
+
+  .editorial-link::after {
+    content: "";
+    @apply absolute -bottom-1 left-0 h-px w-full origin-left scale-x-100 bg-current transition-transform duration-300;
+  }
+
+  .editorial-link:hover::after {
+    @apply origin-right scale-x-0;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-visible {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

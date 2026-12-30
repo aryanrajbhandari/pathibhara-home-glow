@@ -9,7 +9,7 @@ interface OtherWorksProps {
 }
 
 const OtherWorks = ({ data, onChange }: OtherWorksProps) => {
-  const updateField = (field: keyof EstimateData, value: any) => {
+  const updateField = <K extends keyof EstimateData>(field: K, value: EstimateData[K]) => {
     onChange({ ...data, [field]: value });
   };
 

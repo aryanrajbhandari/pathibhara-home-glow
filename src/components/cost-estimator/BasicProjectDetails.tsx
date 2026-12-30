@@ -10,7 +10,7 @@ interface BasicProjectDetailsProps {
 }
 
 const BasicProjectDetails = ({ data, onChange }: BasicProjectDetailsProps) => {
-  const updateField = (field: keyof EstimateData, value: any) => {
+  const updateField = <K extends keyof EstimateData>(field: K, value: EstimateData[K]) => {
     onChange({ ...data, [field]: value });
   };
 
@@ -101,8 +101,8 @@ const BasicProjectDetails = ({ data, onChange }: BasicProjectDetailsProps) => {
             <SelectValue placeholder="Select location" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="kathmandu">Kathmandu</SelectItem>
-            <SelectItem value="pokhara">Pokhara</SelectItem>
+            <SelectItem value="itahari">Itahari</SelectItem>
+            <SelectItem value="dharan">Dharan</SelectItem>
             <SelectItem value="chitwan">Chitwan</SelectItem>
             <SelectItem value="butwal">Butwal</SelectItem>
             <SelectItem value="biratnagar">Biratnagar</SelectItem>
@@ -110,8 +110,8 @@ const BasicProjectDetails = ({ data, onChange }: BasicProjectDetailsProps) => {
         </Select>
       </div>
 
-      <div className="md:col-span-2 mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
-        <div className="text-sm text-blue-800">
+      <div className="md:col-span-2 mt-4 p-4 bg-ivory border border-charcoal/15">
+        <div className="text-sm text-charcoal">
           <strong>Total Area:</strong> {data.areaPerStorey * data.numStoreys} sq.ft
         </div>
       </div>
