@@ -1,5 +1,14 @@
-import { useState } from "react";
-import { Building, Calculator, FileText, Hammer, Wrench } from "lucide-react";
+import { useEffect, useState } from "react";
+import {
+  Building,
+  Calculator,
+  ChevronDown,
+  FileText,
+  Hammer,
+  RotateCcw,
+  SlidersHorizontal,
+  Wrench,
+} from "lucide-react";
 import SEO from "@/components/SEO";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
 import SectionHeading from "@/components/common/SectionHeading";
@@ -8,12 +17,19 @@ import {
   breadcrumbStructuredData,
   serviceStructuredData,
 } from "@/lib/structuredData";
+import { useEstimatorRates } from "@/services/contentRepository";
 import BasicProjectDetails from "./cost-estimator/BasicProjectDetails";
 import PanelSpecifications from "./cost-estimator/PanelSpecifications";
 import AdditionalComponents from "./cost-estimator/AdditionalComponents";
 import OtherWorks from "./cost-estimator/OtherWorks";
+import EstimatorRatesEditor from "./cost-estimator/EstimatorRatesEditor";
 import TotalCostSummary from "./cost-estimator/TotalCostSummary";
-import { CostBreakdown, EstimateData } from "@/types/estimator";
+import {
+  CostBreakdown,
+  EstimateData,
+  EstimatorRates,
+  mergeEstimatorRates,
+} from "@/types/estimator";
 
 const CostEstimator = () => {
   const [estimateData, setEstimateData] = useState<EstimateData>({
@@ -39,8 +55,17 @@ const CostEstimator = () => {
     transportation: "option_a",
   });
 
+  const { data: savedRates } = useEstimatorRates();
+  const [rates, setRates] = useState<EstimatorRates>(() =>
+    mergeEstimatorRates(savedRates)
+  );
+  const [showRatesEditor, setShowRatesEditor] = useState(false);
   const [showSummary, setShowSummary] = useState(false);
   const [costBreakdown, setCostBreakdown] = useState<CostBreakdown | null>(null);
+
+  useEffect(() => {
+    setRates(mergeEstimatorRates(savedRates));
+  }, [savedRates]);
 
   const canonical = `${businessSettings.domain}/cost-estimator`;
   const breadcrumbs = [
@@ -48,54 +73,61 @@ const CostEstimator = () => {
     { name: "Cost Estimator", url: canonical },
   ];
 
-  const calculateEstimate = () => {
-    const totalArea = estimateData.areaPerStorey * estimateData.numStoreys;
-
-    const panelRates = {
-      eps: { "40mm": 300, "50mm": 350, "75mm": 450, "100mm": 550 },
-      pu: { "40mm": 550, "50mm": 600, "75mm": 750, "100mm": 850 },
-      rockwool: { "40mm": 650, "50mm": 700, "75mm": 850, "100mm": 950 },
-    };
+  const computeBreakdown = (
+    data: EstimateData,
+    activeRates: EstimatorRates
+  ): CostBreakdown => {
+    const totalArea = data.areaPerStorey * data.numStoreys;
 
     const panelCost =
       totalArea *
-      panelRates[estimateData.wallPanelType as keyof typeof panelRates][
-        estimateData.panelThickness as keyof typeof panelRates.eps
+      activeRates.panelRates[
+        data.wallPanelType as keyof typeof activeRates.panelRates
+      ][data.panelThickness as keyof typeof activeRates.panelRates.eps];
+
+    const structureCost =
+      totalArea *
+      activeRates.steelRates[
+        data.steelStructure as keyof typeof activeRates.steelRates
       ];
 
-    const steelRates = { light: 500, standard: 700, heavy: 900 };
-    const structureCost =
-      totalArea * steelRates[estimateData.steelStructure as keyof typeof steelRates];
-
-    const foundationRates = { basic: 200, standard: 300, premium: 400 };
     const foundationCost =
       totalArea *
-      foundationRates[estimateData.foundationWork as keyof typeof foundationRates];
+      activeRates.foundationRates[
+        data.foundationWork as keyof typeof activeRates.foundationRates
+      ];
 
-    const otherWorkRates = { basic: 150, standard: 250, premium: 350 };
     const sanitationCost =
-      totalArea * otherWorkRates[estimateData.sanitation as keyof typeof otherWorkRates];
+      totalArea *
+      activeRates.otherWorkRates[
+        data.sanitation as keyof typeof activeRates.otherWorkRates
+      ];
     const electricalCost =
-      totalArea * otherWorkRates[estimateData.electrical as keyof typeof otherWorkRates];
+      totalArea *
+      activeRates.otherWorkRates[
+        data.electrical as keyof typeof activeRates.otherWorkRates
+      ];
     const finishingCost =
-      totalArea * otherWorkRates[estimateData.finishing as keyof typeof otherWorkRates];
+      totalArea *
+      activeRates.otherWorkRates[
+        data.finishing as keyof typeof activeRates.otherWorkRates
+      ];
 
-    const transportationCost = estimateData.transportation === "option_a" ? 25000 : 0;
-    const doorCost = estimateData.numDoors * 15000;
-    const windowCost = estimateData.windowArea * 800;
+    const transportationCost =
+      data.transportation === "option_a" ? activeRates.transportationCost : 0;
+    const doorCost = data.numDoors * activeRates.doorCostPerUnit;
+    const windowCost = data.windowArea * activeRates.windowCostPerSqFt;
 
-    const flooringRates = { none: 0, concrete: 200, composite: 400 };
     const flooringCost =
-      totalArea * flooringRates[estimateData.flooringType as keyof typeof flooringRates];
+      totalArea *
+      activeRates.flooringRates[
+        data.flooringType as keyof typeof activeRates.flooringRates
+      ];
 
-    const staircaseCosts = {
-      none: 0,
-      "dog-legged": 50000,
-      spiral: 75000,
-      custom: 100000,
-    };
     const staircaseCost =
-      staircaseCosts[estimateData.staircaseType as keyof typeof staircaseCosts];
+      activeRates.staircaseCosts[
+        data.staircaseType as keyof typeof activeRates.staircaseCosts
+      ];
 
     const subtotal =
       panelCost +
@@ -110,10 +142,10 @@ const CostEstimator = () => {
       windowCost +
       transportationCost;
 
-    const vat = subtotal * 0.13;
+    const vat = subtotal * (activeRates.vatPercent / 100);
     const grandTotal = subtotal + vat;
 
-    setCostBreakdown({
+    return {
       panelCost,
       structureCost,
       foundationCost,
@@ -128,9 +160,21 @@ const CostEstimator = () => {
       totalArea,
       subtotal,
       vat,
+      vatPercent: activeRates.vatPercent,
       grandTotal,
-    });
+    };
+  };
+
+  const calculateEstimate = () => {
+    setCostBreakdown(computeBreakdown(estimateData, rates));
     setShowSummary(true);
+  };
+
+  const handleRatesChange = (nextRates: EstimatorRates) => {
+    setRates(nextRates);
+    if (showSummary) {
+      setCostBreakdown(computeBreakdown(estimateData, nextRates));
+    }
   };
 
   const sections = [
@@ -172,7 +216,7 @@ const CostEstimator = () => {
         ]}
       />
 
-      <section className="bg-beige/55 border-b border-charcoal/10 pt-32 pb-12 md:pt-36 md:pb-16">
+      <section className="bg-beige/55 border-b border-charcoal/10 pt-24 pb-10 md:pt-36 md:pb-16">
         <div className="container">
           <Breadcrumbs
             items={[
@@ -212,6 +256,48 @@ const CostEstimator = () => {
                   </div>
                 );
               })}
+              {/* Editable Unit Prices */}
+              <div className="border border-charcoal/12 bg-white">
+                <button
+                  type="button"
+                  onClick={() => setShowRatesEditor((open) => !open)}
+                  aria-expanded={showRatesEditor}
+                  className="flex w-full items-center justify-between gap-3 p-6 sm:p-8 text-left transition-colors hover:bg-beige/30"
+                >
+                  <div className="flex items-center gap-3">
+                    <SlidersHorizontal className="h-5 w-5 text-bronze shrink-0" strokeWidth={1.6} />
+                    <div>
+                      <h2 className="font-display text-xl sm:text-2xl font-normal text-charcoal">
+                        Edit Unit Prices
+                      </h2>
+                      <p className="mt-0.5 text-xs text-stone">
+                        Customize per sq.ft, door, window, staircase, or VAT rates for this estimate.
+                      </p>
+                    </div>
+                  </div>
+                  <ChevronDown
+                    className={`h-5 w-5 text-stone shrink-0 transition-transform duration-200 ${
+                      showRatesEditor ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {showRatesEditor && (
+                  <div className="border-t border-charcoal/10 p-6 sm:p-8 space-y-5">
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => handleRatesChange(mergeEstimatorRates(savedRates))}
+                        className="inline-flex items-center gap-1.5 border border-charcoal/20 bg-ivory px-3 py-1.5 text-xs font-medium text-charcoal transition-colors hover:border-bronze hover:text-bronze"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        Reset to Default Prices
+                      </button>
+                    </div>
+                    <EstimatorRatesEditor rates={rates} onChange={handleRatesChange} />
+                  </div>
+                )}
+              </div>
             </div>
 
             <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">

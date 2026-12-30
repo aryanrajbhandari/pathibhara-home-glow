@@ -90,8 +90,12 @@ create table if not exists public.business_settings (
   full_location_label text not null,
   street_address text,
   working_hours text not null,
+  estimator_rates jsonb,
   updated_at timestamptz not null default now()
 );
+
+alter table public.business_settings
+  add column if not exists estimator_rates jsonb;
 
 alter table public.business_settings enable row level security;
 

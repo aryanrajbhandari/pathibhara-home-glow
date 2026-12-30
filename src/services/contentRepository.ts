@@ -7,6 +7,11 @@ import { testimonials as seedTestimonials } from "@/data/testimonials";
 import { deleteStorageObject } from "@/lib/mediaOptimizer";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import {
+  DEFAULT_ESTIMATOR_RATES,
+  EstimatorRates,
+  mergeEstimatorRates,
+} from "@/types/estimator";
+import {
   BusinessSettings,
   Category,
   Enquiry,
@@ -311,6 +316,22 @@ export const contentRepository = {
       streetAddressPlaceholder: data.street_address || businessSettings.streetAddressPlaceholder,
       workingHours: data.working_hours || businessSettings.workingHours,
     };
+  },
+
+  async fetchEstimatorRates(): Promise<EstimatorRates> {
+    if (!isSupabaseConfigured || !supabase) {
+      return mergeEstimatorRates(DEFAULT_ESTIMATOR_RATES);
+    }
+    const { data, error } = await supabase
+      .from("business_settings")
+      .select("estimator_rates")
+      .eq("id", "default")
+      .maybeSingle();
+
+    if (error || !data?.estimator_rates) {
+      return mergeEstimatorRates(DEFAULT_ESTIMATOR_RATES);
+    }
+    return mergeEstimatorRates(data.estimator_rates as Partial<EstimatorRates>);
   },
 
   /**
@@ -643,6 +664,18 @@ export const contentRepository = {
     if (error) throw new Error(error.message);
   },
 
+  async updateEstimatorRates(rates: EstimatorRates): Promise<void> {
+    if (!supabase) throw new Error("Supabase not configured.");
+    const { error } = await supabase
+      .from("business_settings")
+      .update({
+        estimator_rates: rates,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", "default");
+    if (error) throw new Error(error.message);
+  },
+
   async getStorageUsageBytes(): Promise<number> {
     if (!supabase) return 0;
     const { data, error } = await supabase
@@ -695,6 +728,17 @@ export function useBusinessSettings() {
     queryKey: ["business-settings"],
     queryFn: () => contentRepository.fetchBusinessSettings(),
     initialData: () => contentRepository.getBusinessSettings(),
+    initialDataUpdatedAt: 0,
+    staleTime: 15_000,
+    refetchOnWindowFocus: true,
+  });
+}
+
+export function useEstimatorRates() {
+  return useQuery({
+    queryKey: ["estimator-rates"],
+    queryFn: () => contentRepository.fetchEstimatorRates(),
+    initialData: () => mergeEstimatorRates(DEFAULT_ESTIMATOR_RATES),
     initialDataUpdatedAt: 0,
     staleTime: 15_000,
     refetchOnWindowFocus: true,

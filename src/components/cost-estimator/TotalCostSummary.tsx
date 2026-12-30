@@ -31,7 +31,7 @@ const TotalCostSummary = ({ breakdown, estimateData }: TotalCostSummaryProps) =>
       `Total Area: ${breakdown.totalArea.toLocaleString()} sq.ft (${estimateData.numStoreys} storey)`,
       `Wall Panel: ${estimateData.wallPanelType.toUpperCase()} (${estimateData.panelThickness})`,
       `Subtotal: NPR ${breakdown.subtotal.toLocaleString()}`,
-      `VAT (13%): NPR ${Math.round(breakdown.vat).toLocaleString()}`,
+      `VAT (${breakdown.vatPercent}%): NPR ${Math.round(breakdown.vat).toLocaleString()}`,
       `Grand Total: NPR ${Math.round(breakdown.grandTotal).toLocaleString()}`,
       "Note: Indicative estimate only; final quote requires site inspection.",
     ].join("\n");
@@ -70,7 +70,7 @@ const TotalCostSummary = ({ breakdown, estimateData }: TotalCostSummaryProps) =>
           <span className="tabular-nums">NPR {breakdown.subtotal.toLocaleString()}</span>
         </div>
         <div className="flex justify-between text-sm text-stone">
-          <span>VAT (13%)</span>
+          <span>VAT ({breakdown.vatPercent}%)</span>
           <span className="tabular-nums">NPR {Math.round(breakdown.vat).toLocaleString()}</span>
         </div>
         <div className="flex justify-between items-baseline border-t border-charcoal/15 pt-3 mt-2">

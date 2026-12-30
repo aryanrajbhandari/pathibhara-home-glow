@@ -27,10 +27,16 @@ import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { contentRepository } from "@/services/contentRepository";
 import { buildWhatsAppUrl } from "@/data/business";
 import { Enquiry, EnquiryStatus, Project, Service, Testimonial } from "@/types/content";
+import {
+  DEFAULT_ESTIMATOR_RATES,
+  EstimatorRates,
+  mergeEstimatorRates,
+} from "@/types/estimator";
+import EstimatorRatesEditor from "@/components/cost-estimator/EstimatorRatesEditor";
 import { cn } from "@/lib/utils";
 import { useQueryClient } from "@tanstack/react-query";
 
-type AdminTab = "projects" | "services" | "enquiries" | "settings";
+type AdminTab = "projects" | "services" | "enquiries" | "estimator" | "settings";
 
 const inputClass =
   "w-full border border-charcoal/20 bg-white px-3.5 py-2.5 text-sm text-charcoal placeholder:text-stone/70 focus:border-bronze focus:outline-none focus:ring-1 focus:ring-bronze";
@@ -104,17 +110,23 @@ const AdminPage = () => {
   const [tType, setTType] = useState("");
   const [tQuote, setTQuote] = useState("");
 
+  // Estimator rates
+  const [estimatorRates, setEstimatorRates] = useState<EstimatorRates>(() =>
+    mergeEstimatorRates(DEFAULT_ESTIMATOR_RATES)
+  );
+
   const notify = (type: "ok" | "err", text: string) => setNotice({ type, text });
 
   const loadDashboard = useCallback(async () => {
     try {
-      const [p, s, e, t, bytes, cfg] = await Promise.all([
+      const [p, s, e, t, bytes, cfg, rates] = await Promise.all([
         contentRepository.adminFetchProjects(),
         contentRepository.adminFetchServices(),
         contentRepository.fetchEnquiries(),
         contentRepository.adminFetchTestimonials(),
         contentRepository.getStorageUsageBytes(),
         contentRepository.fetchBusinessSettings(),
+        contentRepository.fetchEstimatorRates(),
       ]);
       setProjects(p);
       setServices(s);
@@ -128,6 +140,7 @@ const AdminPage = () => {
       setCfgLocation(cfg.fullLocationLabel);
       setCfgAddress(cfg.streetAddressPlaceholder);
       setCfgHours(cfg.workingHours);
+      setEstimatorRates(rates);
     } catch (err) {
       notify("err", err instanceof Error ? err.message : "Failed to load admin data. Run supabase/schema.sql first.");
     }
@@ -138,6 +151,7 @@ const AdminPage = () => {
     queryClient.invalidateQueries({ queryKey: ["services"] });
     queryClient.invalidateQueries({ queryKey: ["testimonials"] });
     queryClient.invalidateQueries({ queryKey: ["business-settings"] });
+    queryClient.invalidateQueries({ queryKey: ["estimator-rates"] });
   }, [queryClient]);
 
   useEffect(() => {
@@ -408,6 +422,20 @@ const AdminPage = () => {
     }
   };
 
+  const handleSaveEstimatorRates = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      await contentRepository.updateEstimatorRates(estimatorRates);
+      refreshPublicCache();
+      notify("ok", "Cost estimator unit prices saved.");
+    } catch (err) {
+      notify("err", err instanceof Error ? err.message : "Could not save estimator prices. Ensure supabase/schema.sql is updated.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const handleAddTestimonial = async (e: FormEvent) => {
     e.preventDefault();
     if (!tName.trim() || !tQuote.trim()) return;
@@ -598,6 +626,7 @@ const AdminPage = () => {
                 ["projects", "Projects & Media"],
                 ["services", "Services"],
                 ["enquiries", `Enquiries (${newEnquiryCount})`],
+                ["estimator", "Estimator Prices"],
                 ["settings", "Settings & Reviews"],
               ] as Array<[AdminTab, string]>
             ).map(([key, label]) => (
@@ -1017,6 +1046,42 @@ const AdminPage = () => {
                 ))
               )}
             </div>
+          )}
+
+          {/* ---------------- ESTIMATOR PRICES ---------------- */}
+          {tab === "estimator" && (
+            <form
+              onSubmit={handleSaveEstimatorRates}
+              className="border border-charcoal/10 bg-white p-6 space-y-6"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-charcoal/10 pb-4">
+                <div>
+                  <h2 className="font-display text-2xl text-charcoal">
+                    SY Panel Cost Estimator Prices
+                  </h2>
+                  <p className="mt-1 text-xs text-stone">
+                    Update default unit rates used by the public Cost Estimator.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    className={btnGhost}
+                    onClick={() => setEstimatorRates(mergeEstimatorRates(DEFAULT_ESTIMATOR_RATES))}
+                  >
+                    Reset Defaults
+                  </button>
+                  <button type="submit" disabled={busy} className={btnPrimary}>
+                    Save Estimator Prices
+                  </button>
+                </div>
+              </div>
+
+              <EstimatorRatesEditor
+                rates={estimatorRates}
+                onChange={setEstimatorRates}
+              />
+            </form>
           )}
 
           {/* ---------------- SETTINGS & TESTIMONIALS ---------------- */}
